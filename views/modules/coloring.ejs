@@ -1,0 +1,72 @@
+<section id="cg-game">
+    <h2>Color the vertices</h2>
+    <p>Choose a color, then select a vertex to paint it. Repaint a vertex to resolve a conflict.
+        A dashed red edge marks two neighbors with the same color.</p>
+    <div class="grid">
+        <label>Difficulty
+            <select id="cg-level">
+                <option>Easy</option><option>Medium</option><option>Hard</option>
+            </select>
+        </label>
+        <label>Puzzle<select id="cg-puzzle"></select></label>
+        <label>Goal
+            <select id="cg-goal">
+                <option value="minimum">Minimum colors</option>
+                <option value="practice">Practice · up to 5</option>
+            </select>
+        </label>
+    </div>
+    <div class="cg-stats">
+        <span>Moves <strong id="cg-moves"></strong></span>
+        <span>Time <strong id="cg-time"></strong></span>
+        <span>Colors <strong id="cg-count"></strong></span>
+        <span>Minimum <strong id="cg-min"></strong></span>
+    </div>
+    <div id="cg-play">
+        <div id="cg-board" role="group" aria-label="Vertices and edges">
+            <svg viewBox="0 0 100 100" aria-hidden="true"></svg>
+        </div>
+        <div>
+            <div id="cg-palette" role="group" aria-label="Paint color"></div>
+            <div id="cg-report" role="status">
+                <p id="cg-status"></p>
+                <p id="cg-hint-text"></p>
+            </div>
+            <div class="actions">
+                <button id="cg-undo" class="secondary">Undo</button>
+                <button id="cg-hint" class="secondary">Hint</button>
+                <button id="cg-reset">Reset</button>
+            </div>
+            <div class="actions">
+                <button id="cg-solve" class="secondary">Show solution</button>
+                <button id="cg-playback" class="secondary">Play steps</button>
+                <button id="cg-next" class="secondary">Next step</button>
+            </div>
+            <p class="cg-note">Solution controls start a demonstration and clear your moves.</p>
+        </div>
+    </div>
+</section>
+<section>
+    <h2>How many colors are necessary?</h2>
+    <p>In a proper coloring, each edge uv obeys c(u) ≠ c(v).
+       The smallest number of colors that works for the whole graph is its
+       <strong>chromatic number χ(G)</strong>.</p>
+    <p id="cg-proof" class="panel"></p>
+    <p>To verify the minimum, the solver tries k = 1, 2, 3, … in order. It tests each
+       available color at a vertex and backtracks if no choice works for the next one.
+       It rules out every smaller k before accepting a solution.</p>
+</section>
+<section>
+    <h2>Example · Planning an exam timetable</h2>
+    <p>Each vertex represents an exam. Two exams share an edge when at least one student takes both.
+       Give each color a time slot. The fewest slots needed equals χ(G) when rooms and staff
+       are unrestricted and all exams have equal duration.</p>
+    <p id="cg-schedule-caption"></p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Exam timetable">
+        <table>
+            <thead><tr><th>Exam</th><th>Clashes with</th><th>Time slot</th></tr></thead>
+            <tbody id="cg-schedule"></tbody>
+        </table>
+    </div>
+    <button id="cg-exams" class="secondary">Play the exam puzzle</button>
+</section>
