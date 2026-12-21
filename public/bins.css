@@ -1,0 +1,52 @@
+#bin-settings { margin-top: 1rem; }
+@media (min-width: 600px) {
+    #bin-settings .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+#list summary { cursor: pointer; color: #93c5fd; }
+#bin-settings .empty-rule {
+    display: block;
+    margin-block: 1rem;
+}
+#total { color: #93c5fd; margin-top: 1.5rem; }
+#board { margin-top: 1rem; }
+#box-row, #arrangements {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.75rem), 1fr));
+    gap: .7rem;
+    margin-top: 1rem;
+}
+.bin {
+    border: 1px solid #475569;
+    border-radius: .75rem;
+    background: #020617;
+    padding: .5rem;
+    min-height: 6.5rem;
+}
+.bin[data-target="0"] {
+    grid-column: 1 / -1;
+    border-style: dashed;
+}
+.bin:focus-within { border-color: #60a5fa; }
+.bin button.destination {
+    display: block;
+    background: #1e293b;
+    width: 100%;
+    padding: .5rem;
+}
+.bin button.destination:hover { background: #334155; }
+.bin .ball {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    margin: .35rem .15rem 0;
+    cursor: grab;
+    vertical-align: top;
+}
+.bin .ball[aria-pressed="true"] {
+    box-shadow: 0 0 0 3px #bfdbfe;
+}
+#bin-steps { padding-left: 1.25rem; }
+#bin-steps li { margin: .5rem 0; }
+#arrangements { max-height: 19rem; overflow: auto; }
+#arrangements button { white-space: normal; overflow-wrap: anywhere; }

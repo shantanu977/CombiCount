@@ -1,0 +1,59 @@
+<section>
+    <h2>Swap the school bags</h2>
+    <p>Everyone starts with their own bag. Choose two students to swap their bags.
+        Finish when nobody has their own number.</p>
+    <div id="bag-options" class="grid">
+        <label>Difficulty
+            <select id="bag-level">
+                <option value="3">Easy · 3 students</option>
+                <option value="5" selected>Medium · 5 students</option>
+                <option value="7">Hard · 7 students</option>
+            </select>
+        </label>
+        <div class="actions">
+            <span>Moves <strong id="bag-moves">0</strong></span>
+            <span>Time <strong id="bag-time">0:00</strong></span>
+        </div>
+    </div>
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <symbol id="student" viewBox="0 0 56 50">
+            <circle cx="28" cy="13" r="11" fill="currentColor"/>
+            <path d="M6 48v-6q0-15 22-15t22 15v6" fill="currentColor"/>
+        </symbol>
+        <symbol id="schoolbag" viewBox="0 0 56 56">
+            <path d="M21 11V8a7 6 0 0 1 14 0v3" fill="none" stroke="currentColor" stroke-width="3"/>
+            <rect x="7" y="9" width="42" height="44" rx="10" fill="currentColor"/>
+            <path d="M14 46v-6h28v6" stroke="#0f172a" stroke-width="2" fill="none"/>
+        </symbol>
+    </svg>
+    <div id="students" role="group" aria-label="Swap bags"></div>
+    <div class="actions">
+        <button id="bag-hint">Hint</button>
+        <button id="bag-undo" class="secondary">Undo</button>
+        <button id="bag-reset" class="secondary">Reset</button>
+        <button id="bag-solve" class="secondary">Show solution</button>
+    </div>
+    <p id="bag-status" role="status"></p>
+</section>
+
+<section>
+    <h2>Counting derangements</h2>
+    <p>A derangement is a permutation with no fixed points. In a gift exchange, it means nobody draws their own name.</p>
+    <div class="panel">
+        <h3 id="bag-count"></h3>
+        <p id="bag-calculation"></p>
+    </div>
+    <h3>Recurrence</h3>
+    <p>D(0) = 1, D(1) = 0 and D(n) = (n − 1) × [D(n − 1) + D(n − 2)] for n ≥ 2.</p>
+    <p>Give the first student’s bag to one of n − 1 others. If the two exchange bags,
+        derange the remaining n − 2 students. Otherwise remove the first student and
+        send the bag they receive to their chosen partner, leaving a derangement of n − 1.
+        Reversing this step inserts the first student back into the cycle.</p>
+    <h3>Inclusion and exclusion</h3>
+    <p>Start with n! assignments. Subtract those with a particular student fixed, add back those
+        with pairs fixed and continue alternating. Choosing j students to keep their own bags
+        leaves (n − j)! ways to assign the rest.</p>
+    <p>D(n) = ∑<sub>j=0</sub><sup>n</sup> (−1)ʲ C(n, j) (n − j)!</p>
+    <p id="bag-inclusion"></p>
+    <p>For three students the two solutions, in student order, are (2, 3, 1) and (3, 1, 2).</p>
+</section>

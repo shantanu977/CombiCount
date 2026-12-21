@@ -1,0 +1,38 @@
+#bag-options {
+    margin-top: 1rem;
+    align-items: end;
+    font-variant-numeric: tabular-nums;
+}
+#bag-options .actions { gap: 1.5rem; }
+#students {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-block: 1rem;
+}
+#students button {
+    flex: 1 0 5.8rem;
+    background: #1e293b;
+    color: #f8fafc;
+    padding: .75rem .25rem;
+    font-size: .9rem;
+    border: 1px solid #475569;
+    opacity: 1;
+}
+#students svg {
+    display: block;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin: .2rem auto;
+    color: #94a3b8;
+}
+#students svg.bag, #students .valid { color: #6ee7b7; }
+#students svg.invalid, #students .invalid { color: #fda4af; }
+#students button:has(.invalid) { border-color: #be5266; }
+#students button[aria-pressed="true"] {
+    box-shadow: 0 0 0 3px #60a5fa;
+    background: #172554;
+}
+#students button:hover:enabled { background: #334155; }
+#students text { font: bold 20px system-ui; }
+#bag-count { color: #93c5fd; margin-top: 0; }
