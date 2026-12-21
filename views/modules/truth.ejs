@@ -1,0 +1,45 @@
+<section>
+  <h2>Build a truth table</h2>
+  <p>Use names such as P or Rain. Names are case-sensitive. Type operators as words separated by spaces or insert symbols below.</p>
+  <form id="logic">
+    <label>Expression A<input id="first" value="P → Q" autocomplete="off" spellcheck="false"></label>
+    <div class="actions" id="symbols">
+      <% for (const [symbol,name] of Object.entries({'¬':'NOT','∧':'AND','⊕':'XOR','∨':'OR','→':'Implies','↔':'Iff','(':'Open',')':'Close'})) { %>
+        <button type="button" class="secondary" title="<%= name %>" aria-label="<%= name %>"><%= symbol %></button>
+      <% } %>
+    </div>
+    <p><label>Expression B for comparison (optional)<input id="second" value="¬P ∨ Q" autocomplete="off" spellcheck="false"></label></p>
+    <label>Examples
+      <select id="examples">
+        <option>Implication as a disjunction</option>
+        <option>Excluded middle</option>
+        <option>Contradiction</option>
+        <option>De Morgan’s law</option>
+        <option>Exclusive vs inclusive OR</option>
+      </select>
+    </label>
+    <div class="actions"><button>Generate table</button><button class="secondary" type="reset">Reset</button></div>
+  </form>
+  <p id="error" role="alert"></p>
+  <div id="results">
+    <h3 id="kind" role="status"></h3>
+    <p id="verdict"></p>
+    <div class="scroll" tabindex="0" aria-label="Truth table"><table></table></div>
+  </div>
+</section>
+<section>
+  <h2>Reading the table</h2>
+  <p>A proposition is either true (T) or false (F). With n independent variables there are 2ⁿ assignments. Each intermediate column applies one operator. Two expressions are equivalent exactly when their values agree in every row.</p>
+  <h3>Precedence, highest first</h3>
+  <ol>
+    <li>¬P (NOT, !) reverses P.</li>
+    <li>P ∧ Q (AND, &amp;) requires both.</li>
+    <li>P ⊕ Q (XOR, ^) requires exactly one.</li>
+    <li>P ∨ Q (OR, |) requires at least one.</li>
+    <li>P → Q (IMPLIES, -&gt;) fails only when P is true and Q is false.</li>
+    <li>P ↔ Q (IFF, &lt;-&gt;) requires matching values.</li>
+  </ol>
+  <p>Parentheses override this order. P → Q → R means P → (Q → R). Other binary operators group from the left.</p>
+  <h3>Testing a promise</h3>
+  <p>“If the lab is open, a tutor is present.” Let P mean open and Q mean tutor present. Only an open lab without a tutor breaks the promise. That is why P → Q and ¬P ∨ Q agree on all four rows.</p>
+</section>
