@@ -1,0 +1,63 @@
+<section>
+    <h2>Distribution simulator</h2>
+    <form id="bin-settings">
+        <div class="grid">
+            <label>Balls (0–30)
+                <input name="balls" type="number" min="0" max="30" value="3" required>
+            </label>
+            <label>Boxes (1–8)
+                <input name="boxes" type="number" min="1" max="8" value="2" required>
+            </label>
+            <label>Ball type
+                <select name="objects">
+                    <option value="distinct">Distinguishable</option>
+                    <option value="same">Identical</option>
+                </select>
+            </label>
+            <label>Box type
+                <select name="containers">
+                    <option value="labelled">Distinguishable</option>
+                    <option value="same">Identical</option>
+                </select>
+            </label>
+        </div>
+        <label class="empty-rule">Empty boxes
+            <select name="empty">
+                <option value="allowed">Allowed</option>
+                <option value="required">Every box needs a ball</option>
+            </select>
+        </label>
+        <div class="actions">
+            <button type="button" id="regenerate">Regenerate example</button>
+            <button type="reset" class="secondary">Reset</button>
+        </div>
+    </form>
+    <p id="bins-error" class="error" role="alert"></p>
+    <div id="simulation">
+        <h3 id="total" aria-live="polite"></h3>
+        <p>Drag a ball or select it and tap a destination. Order within a box does not matter.</p>
+        <div id="board"></div>
+        <p id="bin-status" role="status"></p>
+        <h3>Counting the distributions</h3>
+        <ol id="bin-steps"></ol>
+        <details id="list">
+            <summary>Possible arrangements</summary>
+            <p id="list-help"></p>
+            <div id="arrangements"></div>
+        </details>
+    </div>
+</section>
+
+<section>
+    <h2>What makes two distributions different?</h2>
+    <p>With distinguishable balls, swapping two balls in different boxes changes their membership.
+        With identical balls, only the number in each box matters. If boxes are identical, swapping
+        entire boxes leaves the same distribution.</p>
+    <h3>Assigning project teams</h3>
+    <p>Three students choose between two labs. Each has two choices, giving 2³ = 8 assignments.
+        If both labs must be used, exclude the two assignments that put everyone in one lab.
+        That leaves six. If only team membership matters, exchanging labs counts once.
+        There are three ways to pick the student who works alone while the other two team up.</p>
+    <p>For a supply problem, try three identical kits and two named labs. The four allocations are
+        (3, 0), (2, 1), (1, 2) and (0, 3). Making the labs identical leaves just two different pairs of sizes.</p>
+</section>
