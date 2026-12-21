@@ -6,14 +6,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pascal's Triangle | CombiCount</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="/legacy.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 
 <body class="bg-slate-950 text-white min-h-screen">
 
-    <nav class="p-6 border-b border-slate-800">
-        <a href="/" class="text-blue-400 font-bold text-xl">← CombiCount</a>
-    </nav>
+    <%- include('nav') %>
 
     <main class="max-w-4xl mx-auto px-6 py-12">
 
@@ -34,27 +33,27 @@
                 Enter the number of rows to generate Pascal's Triangle.
             </p>
 
-            <label class="block mb-3 text-slate-300">Number of Rows</label>
+            <label for="rows" class="block mb-3 text-slate-300">Number of Rows</label>
 
-            <input id="rows" type="number" min="1" max="15"
-                placeholder="Enter rows (1-15)"
+            <input id="rows" type="number" min="1" max="30"
+                placeholder="Enter rows (1-30)"
                 class="bg-slate-800 p-3 rounded-lg w-full outline-none focus:ring-2 focus:ring-blue-500">
 
             <div class="grid grid-cols-2 gap-3 mt-5">
 
-                <button onclick="generateTriangle()"
+                <button
                     class="bg-blue-600 hover:bg-blue-500 p-3 rounded-lg font-semibold">
                     Generate Triangle
                 </button>
 
-                <button onclick="resetTriangle()"
+                <button
                     class="bg-slate-700 hover:bg-slate-600 p-3 rounded-lg font-semibold">
                     Reset
                 </button>
 
             </div>
 
-            <p id="error" class="text-red-400 mt-4"></p>
+            <p id="error" role="alert" class="text-red-400 mt-4"></p>
 
             <div id="output" class="hidden mt-8 border-t border-slate-700 pt-6">
 
@@ -62,7 +61,8 @@
                     Generated Pascal's Triangle
                 </h3>
 
-                <div id="triangle" class="overflow-x-auto text-center"></div>
+                <p id="detail" role="status">Choose a number to see its combination.</p>
+                <div id="triangle" tabindex="0" aria-label="Scrollable rows of combinations" class="overflow-x-auto text-center"></div>
 
             </div>
 
@@ -137,7 +137,7 @@
                 </h3>
 
                 <p class="text-slate-300">
-                    To calculate the middle number in the fourth row:
+                    To calculate an interior entry in the fourth row:
                 </p>
 
                 <p class="text-xl font-bold mt-4 text-center">
@@ -177,7 +177,7 @@
 
             <p class="text-slate-400 mt-5 text-sm leading-6">
                 Here, n represents the row number and r represents the
-                position of an element, using zero-based indexing.
+                position of an element, using zero-based indexing. For example, row 4 at position 2 gives the 6 possible pairs of four classmates.
             </p>
 
         </section>
@@ -208,80 +208,10 @@
 
     </main>
 
-    <footer class="text-center py-6 border-t border-slate-800 text-slate-500 text-sm">
+    <footer class="text-center py-6 border-t border-slate-800 text-slate-400 text-sm">
         CombiCount | Learn • Calculate • Visualize
     </footer>
 
-    <script>
-
-        function generateTriangle() {
-
-            const rows = Number(document.getElementById('rows').value);
-            const triangle = document.getElementById('triangle');
-            const output = document.getElementById('output');
-            const error = document.getElementById('error');
-
-            triangle.innerHTML = '';
-            output.classList.add('hidden');
-            error.innerText = '';
-
-            if (!Number.isInteger(rows) || rows < 1 || rows > 15) {
-                error.innerText = 'Enter a number between 1 and 15.';
-                return;
-            }
-
-            let previousRow = [];
-
-            for (let i = 0; i < rows; i++) {
-
-                let currentRow = [];
-
-                for (let j = 0; j <= i; j++) {
-
-                    if (j === 0 || j === i) {
-                        currentRow.push(1);
-                    } else {
-                        currentRow.push(
-                            previousRow[j - 1] + previousRow[j]
-                        );
-                    }
-
-                }
-
-                const rowElement = document.createElement('div');
-
-                rowElement.className = 'flex justify-center gap-3 mb-3';
-
-                currentRow.forEach(number => {
-
-                    const cell = document.createElement('span');
-
-                    cell.className =
-                        'bg-blue-600 rounded-lg px-3 py-2 min-w-10 font-bold';
-
-                    cell.innerText = number;
-
-                    rowElement.appendChild(cell);
-
-                });
-
-                triangle.appendChild(rowElement);
-
-                previousRow = currentRow;
-            }
-
-            output.classList.remove('hidden');
-        }
-
-        function resetTriangle() {
-
-            document.getElementById('rows').value = '';
-            document.getElementById('triangle').innerHTML = '';
-            document.getElementById('output').classList.add('hidden');
-            document.getElementById('error').innerText = '';
-
-        }
-
-    </script>
+    <script type="module" src="/js/legacy.mjs"></script>
 </body>
 </html>
