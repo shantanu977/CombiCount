@@ -1,0 +1,85 @@
+<section>
+    <h2>Generate the sequence</h2>
+    <p>Start with F(0) = 0 and F(1) = 1. For n ≥ 2, add the last two terms to get
+        <strong>F(n) = F(n − 1) + F(n − 2)</strong>.</p>
+    <form id="fib-form" novalidate>
+        <label for="fib-index">Last index n (0–1000)</label>
+        <input type="text" inputmode="numeric" id="fib-index" value="10">
+        <div class="actions">
+            <button>Generate</button>
+            <button type="button" class="secondary" id="fib-reset">Reset</button>
+        </div>
+        <p id="fib-error" class="error" role="alert"></p>
+    </form>
+    <div id="fib-output">
+        <h3 id="fib-result" aria-live="polite"></h3>
+        <div id="fib-images">
+            <figure>
+                <div id="fib-bars"></div>
+                <figcaption id="fib-chart-label"></figcaption>
+            </figure>
+            <figure>
+                <div id="fib-spiral"></div>
+                <figcaption id="fib-spiral-label"></figcaption>
+            </figure>
+        </div>
+        <p>A Fibonacci spiral joins quarter circles in squares with Fibonacci side lengths.
+           It approximates the shape of a golden spiral. Only the larger squares are labelled.</p>
+        <h3>Complete sequence and calculation steps</h3>
+        <div class="scroll" id="fib-list" tabindex="0" role="region" aria-label="Sequence and calculations">
+            <table>
+                <thead><tr><th>n</th><th>F(n)</th><th>Calculation</th><th>F(n) / F(n − 1)</th></tr></thead>
+                <tbody id="fib-rows"></tbody>
+            </table>
+        </div>
+        <p>As n grows, the ratios approach the golden ratio (1 + √5) / 2 ≈ 1.618034.
+           Ratios are rounded to six decimal places. Division by F(0) is undefined.</p>
+    </div>
+</section>
+<section id="fib-explore">
+    <h2>Trace the recursion</h2>
+    <p>Open a call to see its two smaller problems. Repeated calls do the same work again.
+       The tree stops at index 8 to keep the number of branches manageable.</p>
+    <label for="fib-root">Tree root</label>
+    <select id="fib-root"></select>
+    <div class="actions">
+        <button id="fib-expand">Expand all</button>
+        <button class="secondary" id="fib-collapse">Collapse all</button>
+    </div>
+    <div class="panel scroll" id="fib-tree" role="region" aria-label="Function calls" tabindex="0"></div>
+    <h3 id="fib-comparison"></h3>
+    <div class="scroll" tabindex="0" role="region" aria-label="Algorithm comparison">
+        <table>
+            <thead><tr><th>Method</th><th>Value</th><th>Calls</th><th>Additions</th><th>Time¹</th></tr></thead>
+            <tbody id="fib-methods"></tbody>
+        </table>
+    </div>
+    <p>Calls include the initial recursion, base cases and cache hits. Memoization saves results
+       so each sum is computed once. Iteration computes the same sums in order without recursive calls.</p>
+    <p>¹ Growth in arithmetic operations assuming constant cost per addition. Larger integers take more work.</p>
+</section>
+<section>
+    <h2>Example · Climbing stairs</h2>
+    <p>You can climb one or two steps at a time. There is one way to stand at the bottom
+       and one way to climb the first step. To reach step n, you come from step n − 1 or n − 2.
+       This gives F(n + 1) routes. For four steps there are F(5) = 5 routes.</p>
+    <div class="panel" id="fib-stairs">
+        <% for (const steps of [[1,1,1,1],[1,1,2],[1,2,1],[2,1,1],[2,2]]) { %>
+            <div><% for (const step of steps) { %><span style="flex:<%= step %>"><%= step %></span><% } %></div>
+        <% } %>
+    </div>
+</section>
+<section>
+    <h2>Find the missing number</h2>
+    <p id="fib-puzzle" class="panel"></p>
+    <form id="fib-quiz" novalidate>
+        <label for="fib-guess">Missing Fibonacci number</label>
+        <input type="text" inputmode="numeric" id="fib-guess" maxlength="12" autocomplete="off">
+        <div class="actions">
+            <button>Check answer</button>
+            <button type="button" class="secondary" id="fib-hint">Hint</button>
+            <button type="button" class="secondary" id="fib-new">New puzzle</button>
+        </div>
+        <p id="fib-feedback" role="status"></p>
+    </form>
+</section>
