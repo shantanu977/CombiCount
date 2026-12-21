@@ -1,0 +1,15 @@
+.operands, #mapping {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr)); gap:.75rem}
+#mapping {grid-template-columns:repeat(auto-fit,minmax(4.8rem,1fr)); gap:.4rem}
+.modular #mapping button {padding:.25rem}
+#dial {position:relative; width:min(100%,23rem); aspect-ratio:1; margin:auto; border-radius:50%; border:1px solid #475569; background:#020617}
+#dial::before {content:""; position:absolute; inset:12%; border:1px solid #334155; border-radius:50%}
+#hand {position:absolute; bottom:50%; left:calc(50% - 2px); height:31%; background:#60a5fa; width:4px; transform-origin:bottom center}
+#hand::before,#hand::after {content:""; position:absolute; width:12px; height:12px; background:#93c5fd; border-radius:50%; left:-4px; top:-5px}
+#hand::after {top:auto; bottom:-6px}
+.modular #dial button {position:absolute; transform:translate(-50%,-50%); width:clamp(24px,9%,40px); aspect-ratio:1; min-height:0; padding:0; font-size:clamp(.78rem,2vw,1rem); border-radius:50%; background:#1e293b}
+.modular #dial button[aria-pressed=true] {background:#1d4ed8; outline:2px solid #93c5fd}
+#working,#transformed {white-space:pre-wrap; font:inherit}
+#working {line-height:1.8}
+#quiz label {flex:1 1 8rem}
+#visual {align-items:center}
+@media(max-width:390px) {.operands {grid-template-columns:repeat(2,minmax(0,1fr))}}

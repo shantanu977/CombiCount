@@ -1,0 +1,53 @@
+﻿<section>
+  <h2>Residue clock</h2>
+  <p>On a clock with m marks, every full turn brings you back to the same residue. The answer r satisfies x = qm + r with 0 ≤ r &lt; m. For example, 5 hours after 10 on a 12-hour clock is 3.</p>
+  <form id="arithmetic">
+    <div class="operands">
+      <label>First value<input id="a" value="10"></label>
+      <label>Operation<select id="op"><option>+</option><option>−</option><option>×</option></select></label>
+      <label>Second value<input id="b" value="5"></label>
+      <label>Modulus (2–24)<input id="m" value="12" inputmode="numeric"></label>
+    </div>
+    <div class="actions"><button>Calculate</button><button type="reset" class="secondary">Reset</button></div>
+  </form>
+  <p role="alert" id="mathError" class="error"></p>
+  <div class="grid" id="visual">
+    <div id="dial" role="group" aria-label="Choose the first value"><div id="hand"></div></div>
+    <div><h3 id="formula" role="status"></h3><p id="working"></p>
+      <p>Choose any mark to change the first value. Positive movement goes clockwise. The hand skips complete turns.</p>
+      <button class="secondary" id="replay">Replay movement</button>
+    </div>
+  </div>
+</section>
+<section>
+  <h2>Clock challenge</h2>
+  <p>Enter the least non-negative residue. Earn one point for solving a question on the first try. Retry a missed question before continuing.</p>
+  <label>Difficulty<select id="level"><option>Easy · addition</option><option>Medium · signed sums and differences</option><option>Hard · mixed with products</option></select></label>
+  <h3 id="question"></h3>
+  <form id="quiz" class="actions">
+    <label>Your answer<input inputmode="numeric" id="guess" autocomplete="off"></label>
+    <button id="check">Check</button>
+    <button type="button" id="hint" class="secondary">Hint</button>
+    <button type="button" id="next" disabled>Next</button>
+    <button type="reset" class="secondary">Reset score</button>
+  </form>
+  <p id="feedback" role="status"></p><strong id="score"></strong>
+</section>
+<section>
+  <h2>Caesar shift</h2>
+  <p>Number A through Z from 0 to 25. Encrypt a letter x with (x + k) mod 26. Decrypt with (x − k) mod 26 using the same shift k. With k = 3, Z wraps to C because 28 mod 26 = 2.</p>
+  <form id="cipher">
+    <div class="grid">
+      <label>Direction<select id="direction"><option>Encrypt</option><option>Decrypt</option></select></label>
+      <label>Shift k<input id="shift" value="3"></label>
+    </div>
+    <p><label>Original text<textarea rows="3" id="message" maxlength="10000">Meet at VIT, 10 am!</textarea></label></p>
+    <button type="reset" class="secondary">Reset example</button>
+  </form>
+  <p id="cipherError" role="alert" class="error"></p>
+  <h3>Transformed text</h3>
+  <pre id="transformed" class="panel" aria-live="polite"></pre>
+  <p>Choose a mapping to append a letter. Case, spaces, punctuation and characters outside A–Z and a–z are preserved.</p>
+  <div id="mapping"></div>
+</section>
+
