@@ -20,6 +20,7 @@
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.3",
+    "axe-core": "^4.13.0",
     "nodemon": "^3.1.14",
     "playwright": "^1.66.1",
     "tailwindcss": "^4.3.3"

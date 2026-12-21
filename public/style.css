@@ -68,3 +68,13 @@ footer {margin-top:2rem; padding:1.5rem; border-top:1px solid var(--line); text-
   .lesson .actions button {flex-grow:1}
   .lesson :is(input,select,textarea) {font-size:1rem}
 }
+main.max-w-4xl button {cursor:pointer; min-height:44px}
+main.max-w-4xl .bg-blue-600 {background:#1d4ed8}
+main.max-w-4xl .bg-blue-600:hover {background:#1e40af}
+main.max-w-4xl input, main.max-w-4xl select {border:1px solid #475569}
+#boxVisualization>div {border:1px solid #475569; background:#0f172a}
+#boxVisualization span {color:#93c5fd; letter-spacing:.1em}
+#key {margin-block:.75rem; font-size:.95rem}
+.lesson summary {cursor:pointer}
+nav a:focus-visible {outline-offset:0}
+.lesson button:disabled {filter:none}

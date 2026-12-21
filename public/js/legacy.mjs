@@ -24,7 +24,9 @@ function showCounting([n,r]) {
     const samples = []
     function visit(prefix,start) {
       if (prefix.length === Number(r)) return samples.push(prefix)
-      for (let i=start; i<n && samples.length<12; i++) {
+      // For a combination, reserve enough letters for the rest of the sample.
+      const limit = ordered ? Number(n) : Number(n-r)+prefix.length+1
+      for (let i=start; i<limit && samples.length<12; i++) {
         const letter = String.fromCharCode(65+i)
         if (!prefix.includes(letter)) visit(prefix+letter, ordered ? 0 : i+1)
       }

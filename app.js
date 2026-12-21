@@ -1,6 +1,5 @@
 const express = require('express')
 const path = require('node:path')
-const fs = require('node:fs')
 const app = express()
 
 app.set('view engine', 'ejs')
@@ -23,11 +22,9 @@ const catalog = [
   ['coloring', 6, 'Graph Coloring Game', 'Color adjacent vertices differently using as few colors as possible.', 'purple'],
 ]
 const modules = catalog.map(([slug, unit, title, description, color]) => {
-  const legacy = fs.existsSync(path.join(app.get('views'), slug + '.ejs'))
-  const css = fs.existsSync(path.join(__dirname, 'public', slug + '.css'))
-  return { slug, unit, title, description, color, legacy, css }
-}).filter(m => m.legacy || fs.existsSync(path.join(app.get('views'), 'modules', m.slug + '.ejs')))
-  .sort((a,b) => a.unit - b.unit)
+  const legacy = ['permutation','pascal','pigeonhole','inclusion'].includes(slug)
+  return { slug, unit, title, description, color, legacy }
+}).sort((a,b) => a.unit - b.unit)
 
 app.get("/favicon.ico", (req,res) => res.sendStatus(204))
 app.locals.modules = modules
