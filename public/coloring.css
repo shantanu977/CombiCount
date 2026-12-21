@@ -1,0 +1,26 @@
+.cg-stats {display:flex; flex-wrap:wrap; gap:.25rem 1.25rem; margin:1.25rem 0; color:#cbd5e1}
+.cg-stats strong {color:#fff; font-variant-numeric:tabular-nums}
+#cg-play {display:grid; align-items:center; grid-template-columns:1fr 1fr; gap:1.4rem}
+#cg-board {position:relative; width:min(100%,410px); aspect-ratio:1; margin:auto; background:#020617; border-radius:.75rem}
+#cg-board svg {display:block; width:100%; height:100%}
+#cg-board line {stroke:#94a3b8; stroke-width:.65}
+#cg-board line.clash {stroke:#fb7185; stroke-width:1.3; stroke-dasharray:2.3 1.5}
+#cg-board button {position:absolute; transform:translate(-50%,-50%); border-radius:50%;
+    width:clamp(44px,6vw,54px); aspect-ratio:1; padding:0; background:#334155; color:#fff;
+    display:flex; align-items:center; justify-content:center; line-height:1.15; gap:.15rem; border:2px solid #cbd5e1}
+#cg-board button:disabled {opacity:1}
+#cg-board button[data-painted] {background:var(--paint); color:#020617; border-color:#020617}
+#cg-board button.clash {outline:3px solid #fb7185; outline-offset:1px}
+#cg-board button:focus-visible {outline:3px solid #fde68a; outline-offset:4px}
+#cg-board small {font-size:.75rem}
+#cg-palette {display:flex; flex-wrap:wrap; gap:.65rem}
+#cg-palette button {background:var(--paint); color:#020617; padding:.4rem; min-width:44px; border-radius:50%}
+#cg-palette button[aria-pressed=true] {outline:2px solid white; outline-offset:2px}
+#cg-report {margin:1rem 0}
+#cg-game .cg-note {font-size:.875rem; color:#94a3b8}
+#cg-game .actions {gap:.45rem}
+#cg-game .actions button {padding:.5rem .65rem; font-size:.93rem}
+#cg-exams {margin-top:1rem}
+@media (max-width:720px) {
+    #cg-play {grid-template-columns:minmax(0,1fr)}
+}
