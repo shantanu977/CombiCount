@@ -1,0 +1,95 @@
+#hanoi [hidden] { display: none; }
+#hanoi #guide { margin-top: 1rem; }
+#hanoi .actions { gap: .55rem; align-items: center; }
+#hanoi .grid { align-items: end; }
+#hanoi h2 { margin-bottom: .75rem; }
+#hanoi #speed-label { display: inline-flex; align-items: center; gap: .5rem; margin: 0; }
+#hanoi #speed { width: auto; margin: 0; }
+#hanoi #trace { margin-top: 1rem; }
+#hanoi #trace h3 { margin-top: 0; }
+#hanoi #calls { color: #93c5fd; font: 1rem/1.6 ui-monospace, monospace; }
+#hanoi #message { margin: .75rem 0; min-height: 1.5em; }
+#hanoi .hanoi-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.25rem;
+    padding: .75rem 0;
+    font-variant-numeric: tabular-nums;
+    color: #cbd5e1;
+}
+#hanoi .hanoi-stats strong { margin-left: .25rem; color: white; }
+#hanoi #board {
+    display: flex;
+    position: relative;
+    height: 284px;
+    background: #020617;
+    border-radius: .75rem;
+    user-select: none;
+    -webkit-user-select: none;
+    overflow: hidden;
+}
+#hanoi .rod {
+    position: relative;
+    width: 33.333%;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: #cbd5e1;
+    border: 0;
+    touch-action: none;
+    outline-offset: -3px;
+}
+#hanoi .rod:disabled {
+    cursor: default;
+    opacity: 1;
+    touch-action: auto;
+}
+#hanoi .rod:enabled:hover { background: #0f172a; }
+#hanoi .rod[aria-pressed="true"] { background: #172554; }
+#hanoi .rod::before, #hanoi .rod::after {
+    content: '';
+    position: absolute;
+    background: #64748b;
+    border-radius: 5px;
+}
+#hanoi .rod::before {
+    width: 8px;
+    left: calc(50% - 4px);
+    top: 44px;
+    bottom: 36px;
+}
+#hanoi .rod::after {
+    width: 96%;
+    left: 2%;
+    bottom: 31px;
+    height: 7px;
+}
+#hanoi .rod[aria-pressed="true"]::after { background: #93c5fd; }
+#hanoi .rod span {
+    position: absolute;
+    bottom: 3px;
+    left: 0;
+    right: 0;
+    text-align: center;
+}
+#hanoi .disk {
+    position: absolute;
+    transform: translateX(-50%);
+    pointer-events: none;
+    border-radius: .4rem;
+    background: #1d4ed8;
+    border: 1px solid #60a5fa;
+    color: white;
+    height: 23px;
+    text-align: center;
+    font-size: .875rem;
+    line-height: 20px;
+    font-weight: 600;
+}
+#hanoi .disk:nth-child(even) { background: #1e40af; }
+#hanoi .disk.active {
+    z-index: 1;
+    border-color: #bfdbfe;
+    background: #93c5fd;
+    color: #0f172a;
+}

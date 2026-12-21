@@ -1,0 +1,78 @@
+<section id="hanoi" aria-labelledby="hanoi-title">
+    <div class="grid">
+        <div>
+            <h2 id="hanoi-title">Move the stack to C</h2>
+            <div class="actions" role="group" aria-label="Mode">
+                <button id="visual" aria-pressed="true">Visualization</button>
+                <button id="game" aria-pressed="false" class="secondary">Game</button>
+            </div>
+        </div>
+        <label for="disks">Number of disks
+            <select id="disks">
+                <% for (let n = 1; n <= 8; n++) { %>
+                    <option value="<%= n %>" <%= n === 3 ? 'selected' : '' %>>
+                        <%= n %> · <%= n <= 3 ? 'Easy' : n <= 5 ? 'Medium' : 'Hard' %>
+                    </option>
+                <% } %>
+            </select>
+        </label>
+    </div>
+
+    <p id="guide"></p>
+    <div class="hanoi-stats">
+        <span>Moves <strong id="moves">0</strong></span>
+        <span>Minimum <strong id="minimum">7</strong></span>
+        <span id="game-time" hidden>Time <strong id="clock">0:00</strong></span>
+    </div>
+    <div id="board" role="group" aria-label="Tower of Hanoi">
+        <% for (const rod of ['A','B','C']) { %>
+            <button class="rod" disabled><span><%= rod %></span></button>
+        <% } %>
+        <div id="stack" aria-hidden="true"></div>
+    </div>
+    <p id="message" role="status"></p>
+
+    <div class="actions" id="hanoi-controls">
+        <button id="play">Play</button>
+        <button id="previous" class="secondary">Previous</button>
+        <button id="next" class="secondary">Next</button>
+        <label id="speed-label">Speed
+            <select id="speed">
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+                <option value="4">4×</option>
+            </select>
+        </label>
+        <button id="hint" hidden>Hint</button>
+        <button id="undo" class="secondary" hidden>Undo</button>
+        <button id="reset" class="secondary">Reset</button>
+    </div>
+
+    <div class="panel" id="trace">
+        <h3>Recursive calls</h3>
+        <p id="calls"></p>
+        <p id="reason"></p>
+    </div>
+</section>
+
+<section>
+    <h2>How the recursion works</h2>
+    <p>Imagine moving a stack of nested laboratory trays between three stands.
+        Lift just the top tray. Each tray can rest only on a larger tray or on an empty stand.
+        The smallest tray is disk 1.</p>
+    <p>Let H(n, A, C) mean moving the top n disks from A to C. With zero disks, return immediately.
+        Otherwise, split the job into three parts.</p>
+    <ol>
+        <li>Move the top n − 1 disks to B, using C for storage.</li>
+        <li>Move disk n from A to C.</li>
+        <li>Move those n − 1 disks from B onto C, using A for storage.</li>
+    </ol>
+    <p class="panel">T(0) = 0<br>T(n) = 2T(n − 1) + 1 = 2ⁿ − 1</p>
+    <p>Before the largest disk can leave A, all smaller disks must be stacked on a single
+        spare rod. After its last move onto C, they must be moved onto it. Each transfer takes
+        at least T(n − 1) moves. The recursive solution meets this lower bound.</p>
+    <h3>Example with three trays</h3>
+    <p>The two smaller trays take three moves to reach B. Tray 3 moves directly to C.
+        Three more moves bring the smaller trays onto C. That makes 3 + 1 + 3 = 7 moves.</p>
+</section>
