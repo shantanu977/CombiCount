@@ -1,0 +1,10 @@
+.truth th {min-width:4rem; max-width:23rem; overflow-wrap:normal}
+.truth td.true {color:#86efac}
+.truth td.false {color:#fda4af}
+.truth .final {background:#1e293b; font-weight:700}
+.truth tr.different {outline:1px solid #fb923c; outline-offset:-1px}
+.truth .scroll {max-height:65vh}
+.truth th {background:#0f172a; position:sticky; top:0}
+.truth #symbols {gap:.4rem}
+.truth #symbols button {padding:.5rem; min-width:44px}
+.truth #error:empty {display:none}
