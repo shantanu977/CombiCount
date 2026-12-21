@@ -1,10 +1,14 @@
 {
   "name": "combicount",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Interactive discrete mathematics for MM0705",
+  "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "styles": "tailwindcss -i legacy.css -o public/legacy.css --minify",
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "node browser/run.mjs"
   },
   "keywords": [],
   "author": "",
@@ -15,6 +19,9 @@
     "express": "^5.3.0"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "@tailwindcss/cli": "^4.3.3",
+    "nodemon": "^3.1.14",
+    "playwright": "^1.66.1",
+    "tailwindcss": "^4.3.3"
   }
 }

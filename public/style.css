@@ -1,0 +1,70 @@
+* {box-sizing:border-box}
+:root {color-scheme:dark; --accent:#60a5fa; --soft:#94a3b8; --line:#1e293b}
+body {margin:0; background:#020617; color:#fff; font:16px/1.55 ui-sans-serif,system-ui,sans-serif; overflow-wrap:anywhere}
+nav {padding:1.15rem clamp(1rem,4vw,2rem); display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line)}
+nav a,.lesson a {color:var(--accent)}
+nav a,.home a {text-decoration:none}
+.brand {font-weight:700; font-size:1.28rem}
+nav details {position:relative}
+nav summary {cursor:pointer; padding:.4rem; color:#cbd5e1}
+nav details div {position:absolute; z-index:50; top:100%; right:0; width:min(21rem,88vw); padding:.5rem; background:#0f172a; border:1px solid #475569; border-radius:12px; max-height:75vh; overflow:auto}
+nav details a {display:block; padding:.62rem; color:#e2e8f0}
+nav details a:hover,nav [aria-current] {background:#1e293b; color:#93c5fd}
+footer {margin-top:2rem; padding:1.5rem; border-top:1px solid var(--line); text-align:center; color:var(--soft); font-size:.875rem}
+.home,.lesson {width:min(100%,56rem); margin:auto; padding:clamp(1.75rem,4vw,3rem) clamp(1rem,3vw,1.5rem)}
+.home {width:min(100%,72rem)}
+.home header {text-align:center; padding:1rem 0 2.5rem}
+.home header strong {letter-spacing:.12em; text-transform:uppercase; font-size:.84rem}
+.home header strong,.home span,.lesson h2,.lesson h1+p strong {color:var(--accent)}
+.home h1,.lesson h1,.lesson h2,.home h2,.home h3,.lesson h3 {margin:0; line-height:1.25}
+.home h1 {font-size:clamp(2rem,5vw,2.75rem); margin-top:.65rem}
+.lesson h1 {font-size:clamp(1.6rem,4vw,1.875rem)}
+.lesson h2,.home h2 {font-size:1.4rem}
+.lesson h3,.home h3 {font-size:1.125rem; margin:1.4rem 0 .7rem}
+.home p,.lesson p {margin:.6rem 0 1rem; color:#cbd5e1}
+.home p,.lesson h1+p {color:var(--soft)}
+.lesson p:last-child {margin-bottom:0}
+.home .actions {justify-content:space-between;align-items:center}
+.home .actions p {margin:0}
+.topics,.lesson .grid {display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr))}
+.topics {grid-template-columns:repeat(auto-fit,minmax(min(25rem,100%),1fr))}
+.topics a,.lesson section {background:#0f172a; padding:clamp(1rem,3vw,1.75rem); border-radius:1rem; border:1px solid var(--line); min-width:0}
+.topics a {display:flex; flex-direction:column; color:white}
+.topics b {font-size:1.22rem}
+.topics strong {margin-top:auto; color:var(--accent)}
+.topics a:hover {border-color:var(--accent)}
+.orange {--accent:#fb923c}
+.purple {--accent:#c084fc}
+.green {--accent:#4ade80}
+.lesson section {margin-top:1.6rem}
+.lesson section:first-of-type {border-color:#1d4580}
+.lesson .panel {padding:1rem; border-radius:.75rem; background:#1e293b; margin-top:1rem}
+.lesson label {display:block; color:#cbd5e1; min-width:0}
+.lesson :is(button,input,select,textarea) {font:inherit; color:white; padding:.65rem .95rem; min-height:44px; border:1px solid transparent; border-radius:.5rem; max-width:100%}
+.lesson :is(input,select,textarea) {display:block; background:#1e293b; border-color:#475569; width:100%; margin-top:.35rem; min-width:0}
+.lesson :is([type=checkbox],[type=radio]) {width:1.2rem; height:1.2rem; min-height:0; margin:0 .35rem 0 0; display:inline; vertical-align:middle}
+.lesson button {cursor:pointer; font-weight:600; background:#1d4ed8}
+.lesson button.secondary {background:#334155}
+.lesson button:enabled:hover {filter:brightness(1.16)}
+.lesson button:disabled {opacity:.55; cursor:default}
+.actions {display:flex; gap:.75rem; align-items:end; flex-wrap:wrap; margin-top:1rem}
+.lesson .error,#error {color:#fda4af}
+.lesson .success {color:#86efac}
+.scroll,#triangle {overflow:auto; max-width:100%}
+.lesson table {border-collapse:collapse; width:100%}
+.lesson th,.lesson td {text-align:center; padding:.45rem .7rem; border-bottom:1px solid #475569}
+:focus-visible {outline:3px solid #fde68a; outline-offset:2px}
+[hidden] {display:none!important}
+#triangle>div {display:flex; gap:4px; justify-content:center; margin:.3rem 0}
+#triangle button {flex:none; width:var(--cell); padding:.45rem 0; font-weight:600; border-radius:.4rem; background:#1d4ed8; cursor:pointer}
+#triangle button:hover,#triangle button:focus {background:#6b21a8}
+#triangle .pyramid {display:block; width:max-content; min-width:100%; padding:.4rem}
+#triangle .pyramid>div {display:flex; gap:4px; justify-content:center; margin:.3rem 0}
+#steps {white-space:pre-line}
+#samples {letter-spacing:.08em; color:#93c5fd}
+@media(max-width:540px){
+  main.max-w-4xl {padding:1.6rem 1rem}
+  main.max-w-4xl section {padding:1rem}
+  .lesson .actions button {flex-grow:1}
+  .lesson :is(input,select,textarea) {font-size:1rem}
+}

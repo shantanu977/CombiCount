@@ -6,14 +6,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Permutation & Combination | CombiCount</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="/legacy.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 
 <body class="bg-slate-950 text-white min-h-screen">
 
-    <nav class="p-6 border-b border-slate-800">
-        <a href="/" class="text-blue-400 font-bold text-xl">← CombiCount</a>
-    </nav>
+    <%- include('nav') %>
 
     <main class="max-w-4xl mx-auto px-6 py-12">
 
@@ -23,7 +22,7 @@
         <p class="text-slate-400 mt-2">
             Understand arrangements and selections through mathematics.
         </p>
-        
+
         <section class="bg-slate-900 border border-blue-500/40 rounded-2xl p-7 mt-8">
 
             <h2 class="text-2xl font-bold text-blue-400">
@@ -34,7 +33,7 @@
                 Enter your values and calculate the result.
             </p>
 
-            <label class="block mb-2 text-slate-300">Select Operation</label>
+            <label for="operation" class="block mb-2 text-slate-300">Select Operation</label>
 
             <select id="operation"
                 class="w-full bg-slate-800 p-3 rounded-lg mb-6">
@@ -45,14 +44,14 @@
             <div class="grid grid-cols-2 gap-5">
 
                 <div>
-                    <label class="block mb-2 text-slate-300">Total Objects (n)</label>
+                    <label for="n" class="block mb-2 text-slate-300">Total Objects (n)</label>
                     <input type="number" id="n" min="0"
                         class="w-full bg-slate-800 p-3 rounded-lg"
                         placeholder="Enter n">
                 </div>
 
                 <div>
-                    <label class="block mb-2 text-slate-300">Selected Objects (r)</label>
+                    <label for="r" class="block mb-2 text-slate-300">Selected Objects (r)</label>
                     <input type="number" id="r" min="0"
                         class="w-full bg-slate-800 p-3 rounded-lg"
                         placeholder="Enter r">
@@ -62,12 +61,12 @@
 
             <div class="flex gap-3 mt-7">
 
-                <button onclick="calculate()"
+                <button
                     class="flex-1 bg-blue-600 hover:bg-blue-500 p-3 rounded-lg font-semibold">
                     Calculate
                 </button>
 
-                <button onclick="resetCalculator()"
+                <button
                     class="bg-slate-700 hover:bg-slate-600 px-6 rounded-lg font-semibold">
                     Reset
                 </button>
@@ -78,15 +77,16 @@
 
                 <h2 class="text-xl font-bold text-blue-400">Result</h2>
 
-                <p id="answer" class="text-3xl font-bold mt-4"></p>
+                <p id="answer" role="status" class="text-3xl font-bold mt-4"></p>
 
                 <h3 class="font-semibold mt-6">Step-by-step Solution</h3>
 
                 <p id="steps" class="text-slate-300 mt-3 leading-8"></p>
+                <p id="samples" class="mt-4"></p>
 
             </div>
 
-            <p id="error" class="text-red-400 mt-4"></p>
+            <p id="error" role="alert" class="text-red-400 mt-4"></p>
 
         </section>
         <!-- Theory Section -->
@@ -200,92 +200,10 @@
 
     </main>
 
-    <footer class="text-center py-6 border-t border-slate-800 text-slate-500 text-sm">
+    <footer class="text-center py-6 border-t border-slate-800 text-slate-400 text-sm">
         CombiCount | Learn • Calculate • Visualize
     </footer>
 
-    <script>
-
-        function factorial(num) {
-            let fact = 1;
-
-            for (let i = 1; i <= num; i++) {
-                fact *= i;
-            }
-
-            return fact;
-        }
-
-        function calculate() {
-
-            const nInput = document.getElementById('n');
-            const rInput = document.getElementById('r');
-
-            const n = Number(nInput.value);
-            const r = Number(rInput.value);
-
-            const operation = document.getElementById('operation').value;
-
-            const result = document.getElementById('result');
-            const answer = document.getElementById('answer');
-            const steps = document.getElementById('steps');
-            const error = document.getElementById('error');
-
-            result.classList.add('hidden');
-            error.innerText = '';
-
-            if (
-                nInput.value === '' ||
-                rInput.value === '' ||
-                !Number.isInteger(n) ||
-                !Number.isInteger(r) ||
-                n < 0 || r < 0 || r > n || n > 170
-            ) {
-                error.innerText = 'Enter valid integers: 0 ≤ r ≤ n ≤ 170.';
-                return;
-            }
-
-            let value;
-            let formula;
-
-            if (operation === 'permutation') {
-
-                value = factorial(n) / factorial(n - r);
-
-                formula = `
-                    nPr = n! / (n-r)! <br>
-                    = ${n}! / (${n}-${r})! <br>
-                    = ${factorial(n)} / ${factorial(n-r)}
-                `;
-
-            } else {
-
-                value = factorial(n) /
-                    (factorial(r) * factorial(n - r));
-
-                formula = `
-                    nCr = n! / [r! × (n-r)!] <br>
-                    = ${n}! / [${r}! × (${n}-${r})!] <br>
-                    = ${factorial(n)} / [${factorial(r)} × ${factorial(n-r)}]
-                `;
-            }
-
-            answer.innerText = value.toString();
-            steps.innerHTML = formula;
-
-            result.classList.remove('hidden');
-        }
-
-        function resetCalculator() {
-
-            document.getElementById('n').value = '';
-            document.getElementById('r').value = '';
-
-            document.getElementById('result').classList.add('hidden');
-
-            document.getElementById('error').innerText = '';
-
-        }
-    </script>
+    <script type="module" src="/js/legacy.mjs"></script>
 </body>
 </html>

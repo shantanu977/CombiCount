@@ -1,0 +1,11 @@
+<nav>
+  <a href="/" class="brand"><%= typeof topic === 'undefined' ? 'CombiCount.' : '← CombiCount' %></a>
+  <details>
+    <summary>Modules</summary>
+    <div>
+      <% for (const item of modules) { %>
+        <a href="/<%= item.slug %>" <%= typeof topic !== 'undefined' && topic === item ? 'aria-current=page' : '' %>>U<%= item.unit %> · <%= item.title %></a>
+      <% } %>
+    </div>
+  </details>
+</nav>

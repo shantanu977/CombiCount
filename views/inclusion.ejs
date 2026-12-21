@@ -6,15 +6,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inclusion-Exclusion | CombiCount</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="/legacy.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 
 <body class="bg-slate-950 text-white min-h-screen">
 
     <!-- Navigation -->
-    <nav class="p-6 border-b border-slate-800">
-        <a href="/" class="text-blue-400 font-bold text-xl">← CombiCount</a>
-    </nav>
+    <%- include('nav') %>
 
     <main class="max-w-4xl mx-auto px-6 py-12">
 
@@ -32,7 +31,7 @@
             </h2>
 
             <p class="text-slate-400 mb-6">
-                Enter the elements in each set and their intersections.
+                Enter set sizes. Each pairwise count includes members of all three sets.
             </p>
 
             <!-- Individual Sets -->
@@ -41,17 +40,17 @@
                 Individual Sets
             </h3>
 
-            <label class="block mb-2 text-slate-300">Set A</label>
+            <label for="a" class="block mb-2 text-slate-300">Set A</label>
             <input type="number" id="a" min="0" step="1"
                 placeholder="Enter elements in A"
                 class="w-full bg-slate-800 p-3 rounded-lg mb-5">
 
-            <label class="block mb-2 text-slate-300">Set B</label>
+            <label for="b" class="block mb-2 text-slate-300">Set B</label>
             <input type="number" id="b" min="0" step="1"
                 placeholder="Enter elements in B"
                 class="w-full bg-slate-800 p-3 rounded-lg mb-5">
 
-            <label class="block mb-2 text-slate-300">Set C</label>
+            <label for="c" class="block mb-2 text-slate-300">Set C</label>
             <input type="number" id="c" min="0" step="1"
                 placeholder="Enter elements in C"
                 class="w-full bg-slate-800 p-3 rounded-lg mb-6">
@@ -62,17 +61,17 @@
                 Pairwise Intersections
             </h3>
 
-            <label class="block mb-2 text-slate-300">A ∩ B</label>
+            <label for="ab" class="block mb-2 text-slate-300">A ∩ B</label>
             <input type="number" id="ab" min="0" step="1"
                 placeholder="Common elements of A and B"
                 class="w-full bg-slate-800 p-3 rounded-lg mb-5">
 
-            <label class="block mb-2 text-slate-300">B ∩ C</label>
+            <label for="bc" class="block mb-2 text-slate-300">B ∩ C</label>
             <input type="number" id="bc" min="0" step="1"
                 placeholder="Common elements of B and C"
                 class="w-full bg-slate-800 p-3 rounded-lg mb-5">
 
-            <label class="block mb-2 text-slate-300">A ∩ C</label>
+            <label for="ac" class="block mb-2 text-slate-300">A ∩ C</label>
             <input type="number" id="ac" min="0" step="1"
                 placeholder="Common elements of A and C"
                 class="w-full bg-slate-800 p-3 rounded-lg mb-6">
@@ -83,7 +82,7 @@
                 Triple Intersection
             </h3>
 
-            <label class="block mb-2 text-slate-300">
+            <label for="abc" class="block mb-2 text-slate-300">
                 A ∩ B ∩ C
             </label>
 
@@ -95,19 +94,19 @@
 
             <div class="grid grid-cols-2 gap-3 mt-7">
 
-                <button onclick="calculate()"
+                <button
                     class="bg-blue-600 hover:bg-blue-500 p-3 rounded-lg font-semibold">
                     Calculate Union
                 </button>
 
-                <button onclick="resetCalculator()"
+                <button
                     class="bg-slate-700 hover:bg-slate-600 p-3 rounded-lg font-semibold">
                     Reset
                 </button>
 
             </div>
 
-            <p id="error" class="text-red-400 mt-4"></p>
+            <p id="error" role="alert" class="text-red-400 mt-4"></p>
 
             <!-- Results -->
 
@@ -117,7 +116,7 @@
                     Total Elements (A ∪ B ∪ C)
                 </h2>
 
-                <p id="answer" class="text-4xl font-bold mt-4"></p>
+                <p id="answer" role="status" class="text-4xl font-bold mt-4"></p>
 
                 <h3 class="font-semibold mt-6">
                     Step-by-step Solution
@@ -162,7 +161,7 @@
                         <text id="onlyB" x="288" y="105"
                             text-anchor="middle" fill="white" font-size="15">0</text>
 
-                        <text id="onlyC" x="200" y="245"
+                        <text id="onlyC" x="200" y="219"
                             text-anchor="middle" fill="white" font-size="15">0</text>
 
                         <!-- Pairwise Only Regions -->
@@ -181,9 +180,10 @@
                             font-size="16" font-weight="bold">0</text>
 
                     </svg>
+                    <p id="key"></p>
 
                     <p class="text-center text-slate-400 text-sm mt-2">
-                        The numbers represent exclusive regions of each set.
+                        Numbers show exclusive counts, independent of circle area. Long counts use region labels and the key below.
                     </p>
 
                 </div>
@@ -347,138 +347,13 @@
 
     <!-- Footer -->
 
-    <footer class="text-center py-6 border-t border-slate-800 text-slate-500 text-sm">
+    <footer class="text-center py-6 border-t border-slate-800 text-slate-400 text-sm">
         CombiCount | Learn • Calculate • Visualize
     </footer>
 
     <!-- JavaScript -->
 
-    <script>
-
-        function calculate() {
-
-            const ids = ['a', 'b', 'c', 'ab', 'bc', 'ac', 'abc'];
-
-            const values = ids.map(id =>
-                Number(document.getElementById(id).value)
-            );
-
-            const error = document.getElementById('error');
-            const result = document.getElementById('result');
-
-            result.classList.add('hidden');
-            error.innerText = '';
-
-            // Input Validation
-
-            if (
-                ids.some(id => document.getElementById(id).value === '') ||
-                values.some(n => !Number.isSafeInteger(n) || n < 0)
-            ) {
-                error.innerText =
-                    'Please enter valid non-negative whole numbers.';
-                return;
-            }
-
-            const [a, b, c, ab, bc, ac, abc] = values;
-
-            // Validate intersections
-
-            const regions = [
-                a - ab - ac + abc,
-                b - ab - bc + abc,
-                c - ac - bc + abc,
-                ab - abc,
-                bc - abc,
-                ac - abc,
-                abc
-            ];
-
-            if (
-                ab > Math.min(a, b) ||
-                bc > Math.min(b, c) ||
-                ac > Math.min(a, c) ||
-                abc > Math.min(ab, bc, ac) ||
-                regions.some(n => n < 0)
-            ) {
-                error.innerText =
-                    'Invalid intersection values. Please check your inputs.';
-                return;
-            }
-
-            // Inclusion-Exclusion Calculation
-
-            const union = a + b + c - ab - bc - ac + abc;
-
-            if (!Number.isSafeInteger(union)) {
-                error.innerText =
-                    'Values are too large to calculate safely.';
-                return;
-            }
-
-            // Update Venn Diagram
-
-            document.getElementById('onlyA').textContent = regions[0];
-            document.getElementById('onlyB').textContent = regions[1];
-            document.getElementById('onlyC').textContent = regions[2];
-
-            document.getElementById('onlyAB').textContent = regions[3];
-            document.getElementById('onlyBC').textContent = regions[4];
-            document.getElementById('onlyAC').textContent = regions[5];
-
-            document.getElementById('commonABC').textContent = regions[6];
-
-            // Display Answer
-
-            document.getElementById('answer').innerText =
-                union + ' Elements';
-
-            // Step-by-step Solution
-
-            document.getElementById('steps').innerText =
-                `Formula: |A ∪ B ∪ C| = |A| + |B| + |C|
-- |A ∩ B| - |B ∩ C| - |A ∩ C|
-+ |A ∩ B ∩ C|
-
-= ${a} + ${b} + ${c}
-- ${ab} - ${bc} - ${ac}
-+ ${abc}
-
-= ${union}
-
-Therefore, total unique elements = ${union}.`;
-
-            result.classList.remove('hidden');
-
-        }
-
-        // Reset Calculator
-
-        function resetCalculator() {
-
-            const ids = ['a', 'b', 'c', 'ab', 'bc', 'ac', 'abc'];
-
-            ids.forEach(id => {
-                document.getElementById(id).value = '';
-            });
-
-            document.getElementById('result').classList.add('hidden');
-
-            document.getElementById('error').innerText = '';
-
-            const regions = [
-                'onlyA', 'onlyB', 'onlyC',
-                'onlyAB', 'onlyBC', 'onlyAC',
-                'commonABC'
-            ];
-
-            regions.forEach(id => {
-                document.getElementById(id).textContent = '0';
-            });
-
-        }
-
-    </script>
+    <script type="module" src="/js/legacy.mjs"></script>
 
 </body>
 </html>
