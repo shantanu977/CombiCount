@@ -1,0 +1,20 @@
+#fib-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 1rem; }
+#fib-images figure { margin: 0; }
+#fib-images svg { width: 100%; height: 225px; display: block; }
+#fib-images figcaption { text-align: center; color: #cbd5e1; font-size: .9rem; }
+#fib-result, #fib-rows td { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+#fib-result { color: #93c5fd; }
+#fib-list, #fib-tree { max-height: 22rem; }
+#fib-list table { table-layout: fixed; min-width: 32rem; width: 100%; }
+#fib-list th { position: sticky; top: 0; background: #1e293b; }
+#fib-list th:first-child { width: 4rem; }
+#fib-list th:last-child { width: 8.25rem; }
+#fib-list td { white-space: normal; vertical-align: top; }
+#fib-tree { margin-top: 1rem; }
+#fib-tree summary { cursor: pointer; color: #93c5fd; padding-block: .35rem; }
+#fib-tree details > div { border-left: 1px solid #64748b; padding-left: .8rem; margin-left: .25rem; }
+#fib-tree > div { width: max-content; }
+#fib-stairs { max-width: 23rem; }
+#fib-stairs div { display: flex; }
+#fib-stairs span { text-align: center; border: 2px solid #1e293b; background: #2563eb; border-radius: .4rem; color: white; }
+#fib-puzzle { font-size: 1.15rem; color: #93c5fd; font-weight: 600; }
