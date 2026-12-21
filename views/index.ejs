@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CombiCount</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-slate-950 text-white min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="flex justify-between items-center px-8 py-5 border-b border-slate-800">
+        <h1 class="text-2xl font-bold text-blue-400">CombiCount.</h1>
+        <span class="text-sm text-slate-400">Discrete Mathematics</span>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="text-center py-16 px-4">
+        <span class="text-blue-400 text-sm font-semibold tracking-widest uppercase">
+            Learn • Calculate • Visualize
+        </span>
+
+        <h1 class="text-5xl font-bold mt-4">
+            Master <span class="text-blue-400">Combinatorics</span>
+        </h1>
+
+        <p class="text-slate-400 mt-5 max-w-xl mx-auto">
+            An interactive toolkit to solve counting problems,
+            understand mathematical concepts and visualize solutions.
+        </p>
+    </header>
+
+    <!-- Main Section -->
+    <main class="max-w-6xl mx-auto px-6 pb-16">
+
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="text-2xl font-bold">Explore Concepts</h2>
+            <span class="text-slate-500 text-sm">4 Learning Modules</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- Card 1 -->
+            <div class="bg-slate-900 border border-slate-800 p-7 rounded-2xl hover:border-blue-500 transition">
+                <div class="text-3xl mb-5"></div>
+                <h3 class="text-xl font-bold">Permutation & Combination</h3>
+                <p class="text-slate-400 mt-3">
+                    Calculate arrangements and selections with step-by-step solutions.
+                </p>
+                <a href="/permutation" class="inline-block mt-6 text-blue-400 font-semibold hover:text-blue-300">
+                    Explore Module →
+                </a>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-slate-900 border border-slate-800 p-7 rounded-2xl hover:border-purple-500 transition">
+                <div class="text-3xl mb-5"></div>
+                <h3 class="text-xl font-bold">Pascal's Triangle</h3>
+                <p class="text-slate-400 mt-3">
+                    Generate Pascal's Triangle and explore binomial coefficients.
+                </p>
+                <a href="/pascal" class="inline-block mt-6 text-purple-400 font-semibold hover:text-purple-300">
+                    Explore Module →
+                </a>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-slate-900 border border-slate-800 p-7 rounded-2xl hover:border-green-500 transition">
+                <div class="text-3xl mb-5"></div>
+                <h3 class="text-xl font-bold">Pigeonhole Principle</h3>
+                <p class="text-slate-400 mt-3">
+                    Discover the minimum guaranteed distribution of objects.
+                </p>
+                <a href="/pigeonhole" class="inline-block mt-6 text-green-400 font-semibold hover:text-green-300">
+                    Explore Module →
+                </a>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="bg-slate-900 border border-slate-800 p-7 rounded-2xl hover:border-orange-500 transition">
+                <div class="text-3xl mb-5"></div>
+                <h3 class="text-xl font-bold">Inclusion-Exclusion</h3>
+                <p class="text-slate-400 mt-3">
+                    Solve overlapping set problems using counting principles.
+                </p>
+                <a href="/inclusion" class="inline-block mt-6 text-orange-400 font-semibold hover:text-orange-300">
+                    Explore Module →
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center border-t border-slate-800 py-6 text-slate-500 text-sm">
+        CombiCount | Discrete Mathematics Project
+    </footer>
+
+</body>
+</html>

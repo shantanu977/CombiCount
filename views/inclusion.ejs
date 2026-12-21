@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inclusion-Exclusion | CombiCount</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-slate-950 text-white min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="p-6 border-b border-slate-800">
+        <a href="/" class="text-blue-400 font-bold text-xl">← CombiCount</a>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-6 py-12">
+
+        <h1 class="text-3xl font-bold">Inclusion-Exclusion Principle</h1>
+        <p class="text-slate-400 mt-2">
+            Calculate the union of three overlapping sets.
+        </p>
+
+        <!-- Calculator -->
+
+        <section class="bg-slate-900 border border-blue-500/40 rounded-2xl p-7 mt-8">
+
+            <h2 class="text-2xl font-bold text-blue-400 mb-2">
+                Interactive Calculator
+            </h2>
+
+            <p class="text-slate-400 mb-6">
+                Enter the elements in each set and their intersections.
+            </p>
+
+            <!-- Individual Sets -->
+
+            <h3 class="text-lg font-semibold text-blue-300 mb-4">
+                Individual Sets
+            </h3>
+
+            <label class="block mb-2 text-slate-300">Set A</label>
+            <input type="number" id="a" min="0" step="1"
+                placeholder="Enter elements in A"
+                class="w-full bg-slate-800 p-3 rounded-lg mb-5">
+
+            <label class="block mb-2 text-slate-300">Set B</label>
+            <input type="number" id="b" min="0" step="1"
+                placeholder="Enter elements in B"
+                class="w-full bg-slate-800 p-3 rounded-lg mb-5">
+
+            <label class="block mb-2 text-slate-300">Set C</label>
+            <input type="number" id="c" min="0" step="1"
+                placeholder="Enter elements in C"
+                class="w-full bg-slate-800 p-3 rounded-lg mb-6">
+
+            <!-- Pairwise Intersections -->
+
+            <h3 class="text-lg font-semibold text-purple-300 mb-4">
+                Pairwise Intersections
+            </h3>
+
+            <label class="block mb-2 text-slate-300">A ∩ B</label>
+            <input type="number" id="ab" min="0" step="1"
+                placeholder="Common elements of A and B"
+                class="w-full bg-slate-800 p-3 rounded-lg mb-5">
+
+            <label class="block mb-2 text-slate-300">B ∩ C</label>
+            <input type="number" id="bc" min="0" step="1"
+                placeholder="Common elements of B and C"
+                class="w-full bg-slate-800 p-3 rounded-lg mb-5">
+
+            <label class="block mb-2 text-slate-300">A ∩ C</label>
+            <input type="number" id="ac" min="0" step="1"
+                placeholder="Common elements of A and C"
+                class="w-full bg-slate-800 p-3 rounded-lg mb-6">
+
+            <!-- Triple Intersection -->
+
+            <h3 class="text-lg font-semibold text-green-300 mb-4">
+                Triple Intersection
+            </h3>
+
+            <label class="block mb-2 text-slate-300">
+                A ∩ B ∩ C
+            </label>
+
+            <input type="number" id="abc" min="0" step="1"
+                placeholder="Common elements in all three sets"
+                class="w-full bg-slate-800 p-3 rounded-lg">
+
+            <!-- Buttons -->
+
+            <div class="grid grid-cols-2 gap-3 mt-7">
+
+                <button onclick="calculate()"
+                    class="bg-blue-600 hover:bg-blue-500 p-3 rounded-lg font-semibold">
+                    Calculate Union
+                </button>
+
+                <button onclick="resetCalculator()"
+                    class="bg-slate-700 hover:bg-slate-600 p-3 rounded-lg font-semibold">
+                    Reset
+                </button>
+
+            </div>
+
+            <p id="error" class="text-red-400 mt-4"></p>
+
+            <!-- Results -->
+
+            <div id="result" class="hidden mt-8 border-t border-slate-700 pt-6">
+
+                <h2 class="text-xl font-bold text-orange-400">
+                    Total Elements (A ∪ B ∪ C)
+                </h2>
+
+                <p id="answer" class="text-4xl font-bold mt-4"></p>
+
+                <h3 class="font-semibold mt-6">
+                    Step-by-step Solution
+                </h3>
+
+                <p id="steps" class="text-slate-300 mt-3 leading-8 whitespace-pre-line"></p>
+
+                <!-- Venn Diagram -->
+
+                <div class="mt-8 bg-slate-800 rounded-xl p-5">
+
+                    <h3 class="text-center text-slate-300 font-semibold mb-4">
+                        Three-Set Venn Diagram
+                    </h3>
+
+                    <svg viewBox="0 0 400 290" class="w-full">
+
+                        <!-- Set A -->
+                        <circle cx="155" cy="105" r="80"
+                            fill="#3b82f6" fill-opacity="0.35"
+                            stroke="#60a5fa" stroke-width="2"/>
+
+                        <!-- Set B -->
+                        <circle cx="245" cy="105" r="80"
+                            fill="#a855f7" fill-opacity="0.35"
+                            stroke="#c084fc" stroke-width="2"/>
+
+                        <!-- Set C -->
+                        <circle cx="200" cy="175" r="80"
+                            fill="#10b981" fill-opacity="0.35"
+                            stroke="#34d399" stroke-width="2"/>
+
+                        <!-- Set Labels -->
+                        <text x="105" y="38" fill="#93c5fd" font-size="17">A</text>
+                        <text x="285" y="38" fill="#d8b4fe" font-size="17">B</text>
+                        <text x="200" y="275" fill="#6ee7b7" font-size="17">C</text>
+
+                        <!-- Exclusive Regions -->
+                        <text id="onlyA" x="112" y="105"
+                            text-anchor="middle" fill="white" font-size="15">0</text>
+
+                        <text id="onlyB" x="288" y="105"
+                            text-anchor="middle" fill="white" font-size="15">0</text>
+
+                        <text id="onlyC" x="200" y="245"
+                            text-anchor="middle" fill="white" font-size="15">0</text>
+
+                        <!-- Pairwise Only Regions -->
+                        <text id="onlyAB" x="200" y="78"
+                            text-anchor="middle" fill="white" font-size="15">0</text>
+
+                        <text id="onlyAC" x="153" y="172"
+                            text-anchor="middle" fill="white" font-size="15">0</text>
+
+                        <text id="onlyBC" x="247" y="172"
+                            text-anchor="middle" fill="white" font-size="15">0</text>
+
+                        <!-- Triple Intersection -->
+                        <text id="commonABC" x="200" y="145"
+                            text-anchor="middle" fill="white"
+                            font-size="16" font-weight="bold">0</text>
+
+                    </svg>
+
+                    <p class="text-center text-slate-400 text-sm mt-2">
+                        The numbers represent exclusive regions of each set.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Theory -->
+
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-7 mt-8">
+
+            <h2 class="text-2xl font-bold text-blue-400 mb-4">
+                Understanding the Concept
+            </h2>
+
+            <p class="text-slate-300 leading-7">
+                The Inclusion-Exclusion Principle is a counting technique
+                used to find the total number of unique elements in
+                overlapping sets.
+            </p>
+
+            <p class="text-slate-300 leading-7 mt-4">
+                When multiple sets overlap, simply adding their elements
+                counts common elements more than once. The principle
+                corrects this by subtracting pairwise intersections and
+                adding back the triple intersection.
+            </p>
+
+            <div class="bg-slate-800 p-5 rounded-xl mt-6">
+
+                <h3 class="font-semibold text-blue-300 mb-3">
+                    Understanding with an Example
+                </h3>
+
+                <p class="text-slate-300 leading-7">
+                    Consider a class where:
+                </p>
+
+                <ul class="list-disc list-inside text-slate-300 mt-3 space-y-2">
+                    <li>30 students like Cricket.</li>
+                    <li>25 students like Football.</li>
+                    <li>20 students like Basketball.</li>
+                    <li>10 like Cricket and Football.</li>
+                    <li>8 like Football and Basketball.</li>
+                    <li>5 like Cricket and Basketball.</li>
+                    <li>3 like all three sports.</li>
+                </ul>
+
+                <p class="text-slate-300 leading-7 mt-4">
+                    We subtract pairwise intersections to remove
+                    double counting, then add the triple intersection
+                    back to correct the subtraction.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Formula -->
+
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-7 mt-6">
+
+            <h2 class="text-2xl font-bold text-purple-400 mb-4">
+                Mathematical Formula
+            </h2>
+
+            <p class="text-slate-300 leading-7">
+                For three finite sets A, B and C:
+            </p>
+
+            <div class="bg-slate-800 p-5 rounded-xl text-center mt-5">
+
+                <p class="text-lg md:text-xl font-bold leading-10">
+                    |A ∪ B ∪ C| = |A| + |B| + |C|
+                    <br>
+                    − |A ∩ B| − |B ∩ C| − |A ∩ C|
+                    <br>
+                    + |A ∩ B ∩ C|
+                </p>
+
+            </div>
+
+            <div class="mt-5 space-y-3 text-slate-300">
+
+                <p><strong class="text-blue-300">|A|, |B|, |C|</strong> = Individual set sizes</p>
+
+                <p><strong class="text-purple-300">Pairwise intersections</strong> = Common elements between two sets</p>
+
+                <p><strong class="text-green-300">|A ∩ B ∩ C|</strong> = Elements common to all three sets</p>
+
+                <p><strong class="text-orange-300">|A ∪ B ∪ C|</strong> = Total unique elements</p>
+
+            </div>
+
+        </section>
+
+        <!-- Solved Example -->
+
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-7 mt-6">
+
+            <h2 class="text-2xl font-bold text-green-400 mb-4">
+                Solved Example
+            </h2>
+
+            <p class="text-slate-300 leading-7">
+                Find the total number of students who like at least
+                one of the three sports.
+            </p>
+
+            <div class="bg-slate-800 p-5 rounded-xl mt-5">
+
+                <p class="text-slate-400 text-sm mb-3">Given Values</p>
+
+                <p class="text-slate-300">A = 30</p>
+                <p class="text-slate-300">B = 25</p>
+                <p class="text-slate-300">C = 20</p>
+
+                <p class="text-slate-300">A ∩ B = 10</p>
+                <p class="text-slate-300">B ∩ C = 8</p>
+                <p class="text-slate-300">A ∩ C = 5</p>
+                <p class="text-slate-300">A ∩ B ∩ C = 3</p>
+
+                <div class="border-t border-slate-700 mt-4 pt-4">
+
+                    <p class="text-lg font-semibold leading-9">
+                        = 30 + 25 + 20 - 10 - 8 - 5 + 3
+                    </p>
+
+                    <p class="text-2xl font-bold text-green-400 mt-3">
+                        = 55 Students
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Applications -->
+
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-7 mt-6">
+
+            <h2 class="text-2xl font-bold text-yellow-400 mb-4">
+                Applications
+            </h2>
+
+            <ul class="list-disc list-inside text-slate-300 space-y-3 leading-7">
+
+                <li>Counting unique elements in overlapping groups.</li>
+                <li>Solving survey and student preference problems.</li>
+                <li>Finding the number of elements in set unions.</li>
+                <li>Solving probability problems.</li>
+                <li>Extending counting methods to more than three sets.</li>
+
+            </ul>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer class="text-center py-6 border-t border-slate-800 text-slate-500 text-sm">
+        CombiCount | Learn • Calculate • Visualize
+    </footer>
+
+    <!-- JavaScript -->
+
+    <script>
+
+        function calculate() {
+
+            const ids = ['a', 'b', 'c', 'ab', 'bc', 'ac', 'abc'];
+
+            const values = ids.map(id =>
+                Number(document.getElementById(id).value)
+            );
+
+            const error = document.getElementById('error');
+            const result = document.getElementById('result');
+
+            result.classList.add('hidden');
+            error.innerText = '';
+
+            // Input Validation
+
+            if (
+                ids.some(id => document.getElementById(id).value === '') ||
+                values.some(n => !Number.isSafeInteger(n) || n < 0)
+            ) {
+                error.innerText =
+                    'Please enter valid non-negative whole numbers.';
+                return;
+            }
+
+            const [a, b, c, ab, bc, ac, abc] = values;
+
+            // Validate intersections
+
+            const regions = [
+                a - ab - ac + abc,
+                b - ab - bc + abc,
+                c - ac - bc + abc,
+                ab - abc,
+                bc - abc,
+                ac - abc,
+                abc
+            ];
+
+            if (
+                ab > Math.min(a, b) ||
+                bc > Math.min(b, c) ||
+                ac > Math.min(a, c) ||
+                abc > Math.min(ab, bc, ac) ||
+                regions.some(n => n < 0)
+            ) {
+                error.innerText =
+                    'Invalid intersection values. Please check your inputs.';
+                return;
+            }
+
+            // Inclusion-Exclusion Calculation
+
+            const union = a + b + c - ab - bc - ac + abc;
+
+            if (!Number.isSafeInteger(union)) {
+                error.innerText =
+                    'Values are too large to calculate safely.';
+                return;
+            }
+
+            // Update Venn Diagram
+
+            document.getElementById('onlyA').textContent = regions[0];
+            document.getElementById('onlyB').textContent = regions[1];
+            document.getElementById('onlyC').textContent = regions[2];
+
+            document.getElementById('onlyAB').textContent = regions[3];
+            document.getElementById('onlyBC').textContent = regions[4];
+            document.getElementById('onlyAC').textContent = regions[5];
+
+            document.getElementById('commonABC').textContent = regions[6];
+
+            // Display Answer
+
+            document.getElementById('answer').innerText =
+                union + ' Elements';
+
+            // Step-by-step Solution
+
+            document.getElementById('steps').innerText =
+                `Formula: |A ∪ B ∪ C| = |A| + |B| + |C|
+- |A ∩ B| - |B ∩ C| - |A ∩ C|
++ |A ∩ B ∩ C|
+
+= ${a} + ${b} + ${c}
+- ${ab} - ${bc} - ${ac}
++ ${abc}
+
+= ${union}
+
+Therefore, total unique elements = ${union}.`;
+
+            result.classList.remove('hidden');
+
+        }
+
+        // Reset Calculator
+
+        function resetCalculator() {
+
+            const ids = ['a', 'b', 'c', 'ab', 'bc', 'ac', 'abc'];
+
+            ids.forEach(id => {
+                document.getElementById(id).value = '';
+            });
+
+            document.getElementById('result').classList.add('hidden');
+
+            document.getElementById('error').innerText = '';
+
+            const regions = [
+                'onlyA', 'onlyB', 'onlyC',
+                'onlyAB', 'onlyBC', 'onlyAC',
+                'commonABC'
+            ];
+
+            regions.forEach(id => {
+                document.getElementById(id).textContent = '0';
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>

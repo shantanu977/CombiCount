@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Permutation & Combination | CombiCount</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-slate-950 text-white min-h-screen">
+
+    <nav class="p-6 border-b border-slate-800">
+        <a href="/" class="text-blue-400 font-bold text-xl">← CombiCount</a>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-6 py-12">
+
+        <!-- Page Heading -->
+
+        <h1 class="text-3xl font-bold">Permutation & Combination</h1>
+        <p class="text-slate-400 mt-2">
+            Understand arrangements and selections through mathematics.
+        </p>
+        
+        <section class="bg-slate-900 border border-blue-500/40 rounded-2xl p-7 mt-8">
+
+            <h2 class="text-2xl font-bold text-blue-400">
+                Interactive Calculator
+            </h2>
+
+            <p class="text-slate-400 mt-2 mb-6">
+                Enter your values and calculate the result.
+            </p>
+
+            <label class="block mb-2 text-slate-300">Select Operation</label>
+
+            <select id="operation"
+                class="w-full bg-slate-800 p-3 rounded-lg mb-6">
+                <option value="permutation">Permutation (nPr)</option>
+                <option value="combination">Combination (nCr)</option>
+            </select>
+
+            <div class="grid grid-cols-2 gap-5">
+
+                <div>
+                    <label class="block mb-2 text-slate-300">Total Objects (n)</label>
+                    <input type="number" id="n" min="0"
+                        class="w-full bg-slate-800 p-3 rounded-lg"
+                        placeholder="Enter n">
+                </div>
+
+                <div>
+                    <label class="block mb-2 text-slate-300">Selected Objects (r)</label>
+                    <input type="number" id="r" min="0"
+                        class="w-full bg-slate-800 p-3 rounded-lg"
+                        placeholder="Enter r">
+                </div>
+
+            </div>
+
+            <div class="flex gap-3 mt-7">
+
+                <button onclick="calculate()"
+                    class="flex-1 bg-blue-600 hover:bg-blue-500 p-3 rounded-lg font-semibold">
+                    Calculate
+                </button>
+
+                <button onclick="resetCalculator()"
+                    class="bg-slate-700 hover:bg-slate-600 px-6 rounded-lg font-semibold">
+                    Reset
+                </button>
+
+            </div>
+
+            <div id="result" class="hidden mt-8 border-t border-slate-700 pt-6">
+
+                <h2 class="text-xl font-bold text-blue-400">Result</h2>
+
+                <p id="answer" class="text-3xl font-bold mt-4"></p>
+
+                <h3 class="font-semibold mt-6">Step-by-step Solution</h3>
+
+                <p id="steps" class="text-slate-300 mt-3 leading-8"></p>
+
+            </div>
+
+            <p id="error" class="text-red-400 mt-4"></p>
+
+        </section>
+        <!-- Theory Section -->
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-7 mt-8">
+
+            <h2 class="text-2xl font-bold text-blue-400 mb-4">
+                Understanding the Concept
+            </h2>
+
+            <h3 class="text-lg font-semibold mb-2">What is Permutation?</h3>
+
+            <p class="text-slate-300 leading-7">
+                Permutation is the arrangement of objects in a particular order.
+                In permutation, the order of selection matters.
+            </p>
+
+            <p class="text-slate-400 mt-3">
+                Example: Arranging A, B and C gives ABC, ACB, BAC, BCA, CAB and CBA.
+            </p>
+
+            <h3 class="text-lg font-semibold mt-7 mb-2">What is Combination?</h3>
+
+            <p class="text-slate-300 leading-7">
+                Combination is the selection of objects without considering
+                their order. Only the selected objects matter.
+            </p>
+
+            <p class="text-slate-400 mt-3">
+                Example: Selecting 2 students from A, B and C gives
+                AB, AC and BC.
+            </p>
+
+        </section>
+
+        <!-- Formula Section -->
+
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-7 mt-6">
+
+            <h2 class="text-2xl font-bold text-purple-400 mb-5">
+                Mathematical Formulas
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-5">
+
+                <div class="bg-slate-800 p-5 rounded-xl">
+                    <h3 class="font-semibold text-blue-300 mb-3">Permutation</h3>
+                    <p class="text-xl font-bold text-center">
+                        nPr = n! / (n-r)!
+                    </p>
+                    <p class="text-slate-400 text-sm mt-4">
+                        Used when order matters.
+                    </p>
+                </div>
+
+                <div class="bg-slate-800 p-5 rounded-xl">
+                    <h3 class="font-semibold text-purple-300 mb-3">Combination</h3>
+                    <p class="text-xl font-bold text-center">
+                        nCr = n! / [r! × (n-r)!]
+                    </p>
+                    <p class="text-slate-400 text-sm mt-4">
+                        Used when order does not matter.
+                    </p>
+                </div>
+
+            </div>
+
+            <p class="text-slate-400 mt-5 text-sm">
+                Note: n! (factorial) means the product of all positive
+                integers from 1 to n. Also, 0! = 1.
+            </p>
+
+        </section>
+
+        <!-- Solved Example -->
+
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-7 mt-6">
+
+            <h2 class="text-2xl font-bold text-green-400 mb-4">
+                 Solved Example
+            </h2>
+
+            <p class="text-slate-300 leading-7">
+                Suppose there are 5 students. In how many ways can we
+                select 2 students?
+            </p>
+
+            <div class="bg-slate-800 p-5 rounded-xl mt-4">
+
+                <p class="text-slate-400 text-sm mb-2">Combination calculation</p>
+
+                <p class="text-lg font-semibold">
+                    5C2 = 5! / [2! × (5-2)!]
+                </p>
+
+                <p class="mt-3 text-lg">
+                    = 120 / (2 × 6)
+                </p>
+
+                <p class="text-2xl font-bold text-green-400 mt-3">
+                    = 10 ways
+                </p>
+
+            </div>
+
+            <p class="text-slate-400 text-sm mt-4">
+                If we were arranging 2 students in different positions,
+                we would use permutation instead.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer class="text-center py-6 border-t border-slate-800 text-slate-500 text-sm">
+        CombiCount | Learn • Calculate • Visualize
+    </footer>
+
+    <script>
+
+        function factorial(num) {
+            let fact = 1;
+
+            for (let i = 1; i <= num; i++) {
+                fact *= i;
+            }
+
+            return fact;
+        }
+
+        function calculate() {
+
+            const nInput = document.getElementById('n');
+            const rInput = document.getElementById('r');
+
+            const n = Number(nInput.value);
+            const r = Number(rInput.value);
+
+            const operation = document.getElementById('operation').value;
+
+            const result = document.getElementById('result');
+            const answer = document.getElementById('answer');
+            const steps = document.getElementById('steps');
+            const error = document.getElementById('error');
+
+            result.classList.add('hidden');
+            error.innerText = '';
+
+            if (
+                nInput.value === '' ||
+                rInput.value === '' ||
+                !Number.isInteger(n) ||
+                !Number.isInteger(r) ||
+                n < 0 || r < 0 || r > n || n > 170
+            ) {
+                error.innerText = 'Enter valid integers: 0 ≤ r ≤ n ≤ 170.';
+                return;
+            }
+
+            let value;
+            let formula;
+
+            if (operation === 'permutation') {
+
+                value = factorial(n) / factorial(n - r);
+
+                formula = `
+                    nPr = n! / (n-r)! <br>
+                    = ${n}! / (${n}-${r})! <br>
+                    = ${factorial(n)} / ${factorial(n-r)}
+                `;
+
+            } else {
+
+                value = factorial(n) /
+                    (factorial(r) * factorial(n - r));
+
+                formula = `
+                    nCr = n! / [r! × (n-r)!] <br>
+                    = ${n}! / [${r}! × (${n}-${r})!] <br>
+                    = ${factorial(n)} / [${factorial(r)} × ${factorial(n-r)}]
+                `;
+            }
+
+            answer.innerText = value.toString();
+            steps.innerHTML = formula;
+
+            result.classList.remove('hidden');
+        }
+
+        function resetCalculator() {
+
+            document.getElementById('n').value = '';
+            document.getElementById('r').value = '';
+
+            document.getElementById('result').classList.add('hidden');
+
+            document.getElementById('error').innerText = '';
+
+        }
+    </script>
+</body>
+</html>

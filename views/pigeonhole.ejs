@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pigeonhole Principle | CombiCount</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-slate-950 text-white min-h-screen">
+
+    <nav class="p-6 border-b border-slate-800">
+        <a href="/" class="text-blue-400 font-bold text-xl">← CombiCount</a>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-6 py-12">
+
+        <h1 class="text-3xl font-bold">Pigeonhole Principle</h1>
+        <p class="text-slate-400 mt-2">
+            Calculate the minimum guaranteed objects in one box.
+        </p>
+
+        <!-- Interactive Calculator -->
+
+        <section class="bg-slate-900 border border-blue-500/40 rounded-2xl p-7 mt-8">
+
+            <h2 class="text-2xl font-bold text-blue-400 mb-2">
+                Interactive Calculator
+            </h2>
+
+            <p class="text-slate-400 mb-6">
+                Enter the number of objects and boxes to find the guaranteed minimum.
+            </p>
+
+            <label class="block mb-2 text-slate-300">Number of Objects</label>
+
+            <input type="number" id="objects" min="1" placeholder="Enter objects"
+                class="w-full bg-slate-800 p-3 rounded-lg mb-5">
+
+            <label class="block mb-2 text-slate-300">Number of Boxes</label>
+
+            <input type="number" id="boxes" min="1" placeholder="Enter boxes"
+                class="w-full bg-slate-800 p-3 rounded-lg">
+
+            <div class="grid grid-cols-2 gap-3 mt-7">
+
+                <button onclick="calculate()" class="bg-blue-600 hover:bg-blue-500 p-3 rounded-lg font-semibold">
+                    Calculate
+                </button>
+
+                <button onclick="resetCalculator()"
+                    class="bg-slate-700 hover:bg-slate-600 p-3 rounded-lg font-semibold">
+                    Reset
+                </button>
+
+            </div>
+
+            <p id="error" class="text-red-400 mt-4"></p>
+
+            <div id="result" class="hidden mt-8 border-t border-slate-700 pt-6">
+
+                <h2 class="text-xl font-bold text-green-400">
+                    Guaranteed Minimum
+                </h2>
+
+                <p id="answer" class="text-4xl font-bold mt-4"></p>
+
+                <h3 class="font-semibold mt-6">Step-by-step Explanation</h3>
+
+                <p id="steps" class="text-slate-300 mt-3 leading-8"></p>
+
+                <!-- Visual Representation -->
+
+                <div class="mt-8 bg-slate-800 rounded-xl p-5">
+
+                    <h3 class="text-center font-semibold text-blue-300 mb-5">
+                        Distribution Visualization
+                    </h3>
+
+                    <div id="boxVisualization" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                    </div>
+
+                    <p class="text-slate-400 text-sm mt-5 text-center">
+                        Each box shows one possible balanced distribution.
+                        At least one box must contain the calculated minimum.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Theory Section -->
+
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-7 mt-8">
+
+            <h2 class="text-2xl font-bold text-blue-400 mb-4">
+                Understanding the Concept
+            </h2>
+
+            <p class="text-slate-300 leading-7">
+                The Pigeonhole Principle is a basic counting principle
+                in discrete mathematics. It states that if more objects
+                are placed into fewer boxes, then at least one box must
+                contain more than one object.
+            </p>
+
+            <p class="text-slate-300 leading-7 mt-4">
+                In general, when N objects are distributed among K boxes,
+                at least one box must contain a certain minimum number
+                of objects, regardless of how the objects are distributed.
+            </p>
+
+            <div class="bg-slate-800 p-5 rounded-xl mt-6">
+
+                <h3 class="font-semibold text-blue-300 mb-3">
+                    Simple Example
+                </h3>
+
+                <p class="text-slate-300 leading-7">
+                    Suppose 10 students are assigned to 3 classrooms.
+                    Even if we distribute the students as evenly as possible,
+                    at least one classroom must have 4 students.
+                </p>
+
+                <p class="text-xl font-bold text-green-400 text-center mt-5">
+                    10 Objects / 3 Boxes = At least 4
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Formula -->
+
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-7 mt-6">
+
+            <h2 class="text-2xl font-bold text-purple-400 mb-4">
+                Mathematical Formula
+            </h2>
+
+            <p class="text-slate-300 leading-7">
+                The generalized Pigeonhole Principle gives the minimum
+                number of objects guaranteed in at least one box.
+            </p>
+
+            <div class="bg-slate-800 p-6 rounded-xl mt-5 text-center">
+
+                <p class="text-2xl font-bold">
+                    Minimum = ⌈N / K⌉
+                </p>
+
+            </div>
+
+            <div class="mt-5 space-y-3 text-slate-300">
+
+                <p><strong class="text-blue-300">N</strong> = Total number of objects</p>
+
+                <p><strong class="text-blue-300">K</strong> = Total number of boxes</p>
+
+                <p><strong class="text-blue-300">⌈ ⌉</strong> = Ceiling function (round up to the next integer)</p>
+
+            </div>
+
+            <p class="text-slate-400 text-sm mt-5 leading-6">
+                The ceiling function rounds a number upward to the
+                nearest integer. For example, ⌈3.33⌉ = 4.
+            </p>
+
+        </section>
+
+        <!-- Solved Example -->
+
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-7 mt-6">
+
+            <h2 class="text-2xl font-bold text-green-400 mb-4">
+                Solved Example
+            </h2>
+
+            <p class="text-slate-300 leading-7">
+                There are 25 students and 4 classrooms. Prove that at least
+                one classroom must contain 7 or more students.
+            </p>
+
+            <div class="bg-slate-800 p-5 rounded-xl mt-5">
+
+                <p class="text-slate-400 text-sm mb-3">Given Values</p>
+
+                <p class="text-slate-300">N = 25</p>
+                <p class="text-slate-300">K = 4</p>
+
+                <div class="border-t border-slate-700 mt-4 pt-4">
+
+                    <p class="text-lg font-semibold">
+                        Minimum = ⌈25 / 4⌉
+                    </p>
+
+                    <p class="text-lg mt-3">
+                        = ⌈6.25⌉
+                    </p>
+
+                    <p class="text-2xl font-bold text-green-400 mt-3">
+                        = 7 Students
+                    </p>
+
+                </div>
+
+            </div>
+
+            <p class="text-slate-400 text-sm mt-4">
+                Therefore, at least one classroom must contain 7 or more students.
+            </p>
+
+        </section>
+
+        <!-- Applications -->
+
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-7 mt-6">
+
+            <h2 class="text-2xl font-bold text-yellow-400 mb-4">
+                Applications
+            </h2>
+
+            <ul class="list-disc list-inside text-slate-300 space-y-3 leading-7">
+
+                <li>Proving that two people share the same birthday month.</li>
+
+                <li>Distributing students among classrooms.</li>
+
+                <li>Finding repeated elements in a collection.</li>
+
+                <li>Solving counting and arrangement problems.</li>
+
+                <li>Applications in computer science and algorithms.</li>
+
+            </ul>
+
+        </section>
+
+    </main>
+
+    <footer class="text-center py-6 border-t border-slate-800 text-slate-500 text-sm">
+        CombiCount | Learn • Calculate • Visualize
+    </footer>
+
+    <script>
+
+        function calculate() {
+
+            const objectsInput = document.getElementById('objects');
+            const boxesInput = document.getElementById('boxes');
+
+            const objects = Number(objectsInput.value);
+            const boxes = Number(boxesInput.value);
+
+            const result = document.getElementById('result');
+            const answer = document.getElementById('answer');
+            const steps = document.getElementById('steps');
+            const error = document.getElementById('error');
+            const visualization = document.getElementById('boxVisualization');
+
+            result.classList.add('hidden');
+            error.innerText = '';
+            visualization.innerHTML = '';
+
+            if (
+                objectsInput.value === '' ||
+                boxesInput.value === '' ||
+                !Number.isSafeInteger(objects) ||
+                !Number.isSafeInteger(boxes) ||
+                objects < 1 || boxes < 1
+            ) {
+                error.innerText = 'Enter valid positive whole numbers.';
+                return;
+            }
+
+            const minimum = Math.ceil(objects / boxes);
+
+            answer.innerText = minimum + ' Objects';
+
+            steps.innerHTML = `
+                Formula: ⌈N / K⌉ <br><br>
+                = ⌈${objects} / ${boxes}⌉ <br><br>
+                = ⌈${objects / boxes}⌉ <br><br>
+                Therefore, at least ${minimum} objects
+                must be present in one box.
+            `;
+
+            // Generate a balanced distribution for visualization
+
+            const baseCount = Math.floor(objects / boxes);
+            const extraObjects = objects % boxes;
+
+            for (let i = 0; i < boxes; i++) {
+
+                const count = baseCount + (i < extraObjects ? 1 : 0);
+
+                const box = document.createElement('div');
+
+                box.className =
+                    'bg-slate-700 border border-slate-600 rounded-xl p-4 text-center';
+
+                const label = document.createElement('p');
+                label.className = 'text-slate-400 text-sm mb-3';
+                label.innerText = 'Box ' + (i + 1);
+
+                const value = document.createElement('p');
+                value.className = 'text-2xl font-bold text-blue-300';
+                value.innerText = count;
+
+                const description = document.createElement('p');
+                description.className = 'text-xs text-slate-400 mt-2';
+                description.innerText = 'Objects';
+
+                box.appendChild(label);
+                box.appendChild(value);
+                box.appendChild(description);
+
+                visualization.appendChild(box);
+
+            }
+
+            result.classList.remove('hidden');
+
+        }
+
+        function resetCalculator() {
+
+            document.getElementById('objects').value = '';
+            document.getElementById('boxes').value = '';
+
+            document.getElementById('result').classList.add('hidden');
+
+            document.getElementById('error').innerText = '';
+
+            document.getElementById('boxVisualization').innerHTML = '';
+
+        }
+
+    </script>
+
+</body>
+
+</html>
